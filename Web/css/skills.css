@@ -1,0 +1,689 @@
+/* ═══════════════════════════════════
+   SKILLS PAGE — JoJo Stand Card
+   ═══════════════════════════════════ */
+.section--skills {
+    background: var(--charcoal-deep);
+    padding: var(--space-2xl) 0;
+}
+
+#skills-particles-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.section--skills .section-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Menacing ゴゴゴ Layer */
+.menacing-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.menacing-sfx {
+    position: absolute;
+    left: var(--mx);
+    top: var(--my);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: var(--french-beige);
+    opacity: 0;
+    font-family: serif;
+    transform: rotate(var(--mrot));
+    animation: menacingPulse var(--md) ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(166, 123, 91, 0.4);
+}
+
+.menacing-sfx--sm {
+    font-size: clamp(1rem, 2vw, 1.6rem);
+}
+
+@keyframes menacingPulse {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: rotate(var(--mrot)) scale(0.8) translateY(10px);
+    }
+
+    15%,
+    85% {
+        opacity: 0.12;
+        transform: rotate(var(--mrot)) scale(1) translateY(0);
+    }
+
+    50% {
+        opacity: 0.2;
+        transform: rotate(var(--mrot)) scale(1.1) translateY(-5px);
+    }
+}
+
+/* DS Background Canvas */
+#ds-background-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Stand Card & Showcase */
+.stand-card {
+    margin-top: var(--space-md);
+}
+
+.stand-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: var(--space-lg);
+    position: relative;
+    background: rgba(26, 26, 26, 0.4);
+    border: 2px solid rgba(166, 123, 91, 0.15);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-md);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+}
+
+.stand-showcase::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(166, 123, 91, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Stand Figure */
+.stand-figure-wrapper {
+    position: relative;
+    width: 420px;
+    height: 520px;
+    flex-shrink: 0;
+}
+
+.stand-figure {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 40px rgba(196, 149, 110, 0.35));
+    animation: standBreath 4s ease-in-out infinite;
+    overflow: visible;
+}
+
+@keyframes standBreath {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.015);
+    }
+}
+
+/* Stand Eyes */
+.stand-eye {
+    animation: eyePulse 2s ease-in-out infinite;
+}
+
+.stand-eye--r {
+    animation-delay: 0.3s;
+}
+
+@keyframes eyePulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px #FFD700);
+    }
+}
+
+.stand-eye-line {
+    animation: eyeLinePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes eyeLinePulse {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Finger energy */
+.finger-energy {
+    animation: fingerPulse 1.5s ease-in-out infinite;
+}
+
+.finger-energy-outer {
+    animation: fingerRing 2s ease-in-out infinite;
+}
+
+@keyframes fingerPulse {
+
+    0%,
+    100% {
+        r: 3;
+        opacity: 0.6;
+    }
+
+    50% {
+        r: 6;
+        opacity: 1;
+    }
+}
+
+@keyframes fingerRing {
+
+    0%,
+    100% {
+        r: 6;
+        opacity: 0.2;
+    }
+
+    50% {
+        r: 14;
+        opacity: 0.5;
+    }
+}
+
+/* Speed & Energy lines */
+.speed-line {
+    animation: speedFlash 3s ease-in-out infinite;
+}
+
+.speed-line:nth-child(2n) {
+    animation-delay: -1s;
+}
+
+.speed-line:nth-child(3n) {
+    animation-delay: -2s;
+}
+
+@keyframes speedFlash {
+
+    0%,
+    60%,
+    100% {
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.2;
+    }
+}
+
+.stand-energy-line {
+    animation: energyPulse 2s ease-in-out infinite;
+}
+
+@keyframes energyPulse {
+
+    0%,
+    100% {
+        opacity: 0.1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.stand-float-sym {
+    animation: floatSymbol 6s ease-in-out infinite;
+}
+
+.stand-float-sym:nth-child(even) {
+    animation-delay: -3s;
+}
+
+@keyframes floatSymbol {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(10deg);
+    }
+}
+
+/* Stand Aura */
+.stand-aura {
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(166, 123, 91, 0.18) 0%, rgba(196, 149, 110, 0.08) 40%, transparent 70%);
+    z-index: 1;
+    animation: auraPulse 3s ease-in-out infinite;
+}
+
+.stand-aura--2 {
+    inset: -80px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.06) 0%, rgba(166, 123, 91, 0.03) 50%, transparent 70%);
+    animation: auraPulse 4s ease-in-out infinite reverse;
+}
+
+@keyframes auraPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Stats Panel */
+.stand-stats-panel {
+    flex: 1;
+    max-width: 520px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+#stand-hex-canvas {
+    max-width: 380px;
+    max-height: 380px;
+    width: 100%;
+}
+
+/* Nameplate */
+.stand-nameplate-inner {
+    background: rgba(46, 46, 46, 0.6);
+    border: 3px solid var(--french-beige);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg) var(--space-md);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(166, 123, 91, 0.05), 0 0 60px rgba(166, 123, 91, 0.1);
+}
+
+.stand-nameplate-inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #FFD700, var(--french-beige), #FFD700, transparent);
+    animation: nameplateShine 3s linear infinite;
+}
+
+@keyframes nameplateShine {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.stand-label,
+.stand-user-label {
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--french-beige);
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.stand-user-label {
+    margin-top: var(--space-md);
+}
+
+.stand-name {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: var(--ivory);
+    line-height: 1.15;
+    margin-bottom: var(--space-xs);
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+    background: linear-gradient(135deg, var(--ivory) 30%, #FFD700 70%, var(--french-beige-l) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stand-user {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--rodeo-dust-l);
+    display: block;
+}
+
+.stand-cry {
+    margin-top: var(--space-md);
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--rodeo-dust);
+    line-height: 1.7;
+    border-left: 3px solid var(--french-beige);
+    padding-left: var(--space-sm);
+    opacity: 0.8;
+}
+
+.stand-cry em {
+    color: var(--french-beige-l);
+    font-weight: 600;
+}
+
+/* Stats Titles */
+.stand-stats-title,
+.stand-abilities-title {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--french-beige);
+    margin-bottom: var(--space-md);
+    text-align: center;
+    position: relative;
+    display: inline-block;
+}
+
+.stand-stats-title::before,
+.stand-stats-title::after,
+.stand-abilities-title::before,
+.stand-abilities-title::after {
+    content: '─────';
+    color: rgba(166, 123, 91, 0.3);
+    margin: 0 12px;
+    letter-spacing: -2px;
+}
+
+/* Stats Legend */
+.stand-stats-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 220px;
+}
+
+.stat-legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(166, 123, 91, 0.1);
+    background: rgba(46, 46, 46, 0.4);
+    transition: all 0.3s;
+}
+
+.stat-legend-row:hover {
+    border-color: rgba(166, 123, 91, 0.3);
+    background: rgba(166, 123, 91, 0.06);
+}
+
+.stat-legend-label {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--rodeo-dust-l);
+}
+
+.stat-legend-grade {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 900;
+    min-width: 30px;
+    text-align: center;
+    color: #FFD700;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+}
+
+.stat-legend-grade[data-grade="B"] {
+    color: var(--french-beige-l);
+    text-shadow: 0 0 12px rgba(196, 149, 110, 0.3);
+}
+
+.stat-legend-grade[data-grade="C"] {
+    color: var(--rodeo-dust);
+}
+
+/* Stand Abilities */
+.stand-abilities {
+    text-align: center;
+}
+
+.stand-abilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.stand-ability {
+    position: relative;
+    background: rgba(46, 46, 46, 0.5);
+    border: 2px solid rgba(166, 123, 91, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    transition: all 0.5s var(--ease-out-expo);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    text-align: left;
+}
+
+.stand-ability:hover {
+    border-color: var(--french-beige);
+    transform: translateY(-6px) !important;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3), 0 0 30px rgba(166, 123, 91, 0.08), inset 0 0 30px rgba(166, 123, 91, 0.03);
+}
+
+.ability-border-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #FFD700, var(--french-beige), #FFD700, transparent);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.stand-ability:hover .ability-border-glow {
+    opacity: 1;
+}
+
+/* Ability Header */
+.ability-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid rgba(166, 123, 91, 0.15);
+}
+
+.ability-icon {
+    width: 44px;
+    height: 44px;
+    color: var(--french-beige-l);
+    flex-shrink: 0;
+}
+
+.ability-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ability-title-block {
+    flex: 1;
+}
+
+.ability-number {
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--french-beige);
+    opacity: 0.7;
+}
+
+.ability-name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.2;
+}
+
+.ability-rank {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    flex-shrink: 0;
+    min-width: 32px;
+    text-align: center;
+}
+
+.ability-desc {
+    font-size: 0.85rem;
+    color: var(--rodeo-dust-l);
+    line-height: 1.65;
+    margin-bottom: var(--space-sm);
+}
+
+.ability-desc em {
+    font-family: var(--font-accent);
+    color: var(--french-beige-l);
+    font-size: 1.05em;
+}
+
+/* Skill Bars */
+.ability-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ability-skill-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ability-skill-name {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ivory-soft);
+    min-width: 110px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ability-bar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(166, 123, 91, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.ability-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--french-beige), #FFD700);
+    transition: width 1.5s var(--ease-out-expo);
+    position: relative;
+}
+
+.ability-bar-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -1px;
+    width: 2px;
+    height: calc(100% + 2px);
+    background: #FFD700;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.stand-ability.revealed .ability-bar-fill::after {
+    opacity: 1;
+}
+
+.ability-skill-val {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--french-beige);
+    min-width: 24px;
+    text-align: right;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.stand-ability.revealed .ability-skill-val {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .stand-showcase {
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+
+    .stand-figure-wrapper {
+        width: 300px;
+        height: 380px;
+    }
+
+    .stand-abilities-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}

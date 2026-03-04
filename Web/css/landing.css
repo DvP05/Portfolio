@@ -1,0 +1,487 @@
+/* ═══════════════════════════════════════════════════════════
+   LANDING PAGE — Laptop Zoom-In Hero
+   Laptop centered on page, welcome text ON the screen,
+   screen expands to fill viewport on scroll.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Hero Section ── */
+.section--hero {
+    background: var(--charcoal-deep);
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+#particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   LAPTOP MOCKUP — Centered, sole hero element
+   ═══════════════════════════════════════════════ */
+.laptop-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    transform-origin: center center;
+}
+
+.laptop {
+    position: relative;
+    width: clamp(550px, 55vw, 800px);
+}
+
+/* ── Screen / Lid ── */
+.laptop-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #111;
+    border-radius: 14px 14px 0 0;
+    border: 3px solid #3a3a3a;
+    border-bottom: none;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        inset 0 0 80px rgba(0, 0, 0, 0.5);
+}
+
+.laptop-screen::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #333;
+    box-shadow: 0 0 4px rgba(166, 123, 91, 0.3);
+    z-index: 10;
+}
+
+.laptop-screen-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: brightness(0.7) contrast(1.05);
+}
+
+/* ── Screen Overlay ── */
+.screen-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.screen-reflection {
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 60%;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 50%);
+    transform: rotate(-5deg);
+}
+
+/* ═══════════════════════════════════════════════
+   WELCOME TEXT — ON THE SCREEN
+   ═══════════════════════════════════════════════ */
+.screen-welcome {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 80%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.screen-welcome-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(0.55rem, 1.2vw, 0.7rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--french-beige);
+    margin-bottom: 8px;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.screen-welcome-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 3vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ivory);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.screen-welcome-sub {
+    font-family: var(--font-heading);
+    font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+    color: var(--rodeo-dust-l);
+    min-height: 1.5em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+}
+
+.typing-cursor {
+    animation: blink 1s infinite;
+    color: var(--french-beige);
+    font-weight: 300;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── Code lines at bottom of screen ── */
+.screen-code-lines {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.6rem;
+    color: rgba(166, 123, 91, 0.4);
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+.screen-code-lines span {
+    display: block;
+    opacity: 0;
+    animation: codeLineSlide 0.6s forwards;
+}
+
+.screen-code-lines span:nth-child(1) {
+    animation-delay: 1.5s;
+}
+
+.screen-code-lines span:nth-child(2) {
+    animation-delay: 1.8s;
+}
+
+.screen-code-lines span:nth-child(3) {
+    animation-delay: 2.1s;
+}
+
+@keyframes codeLineSlide {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+
+/* ── Laptop Base ── */
+.laptop-base {
+    position: relative;
+    width: 110%;
+    left: -5%;
+    height: 14px;
+    background: linear-gradient(to bottom, #3a3a3a, #2a2a2a);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.laptop-base::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18%;
+    height: 4px;
+    background: #444;
+    border-radius: 0 0 4px 4px;
+}
+
+.laptop-base::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 5%;
+    right: 5%;
+    height: 3px;
+    background: linear-gradient(to bottom, rgba(60, 60, 60, 0.3), transparent);
+    border-radius: 0 0 6px 6px;
+}
+
+/* ── Laptop Shadow on desk ── */
+.laptop-shadow {
+    width: 80%;
+    height: 20px;
+    margin: 0 auto;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, transparent 70%);
+    filter: blur(6px);
+}
+
+/* ── Scroll Indicator ── */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    z-index: 2;
+}
+
+.scroll-indicator span {
+    font-size: 0.7rem;
+    color: var(--rodeo-dust);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+}
+
+.scroll-mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid var(--rodeo-dust);
+    border-radius: 12px;
+    position: relative;
+    opacity: 0.6;
+}
+
+.scroll-wheel {
+    width: 3px;
+    height: 8px;
+    background: var(--rodeo-dust);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 2s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(12px);
+        opacity: 0.2;
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   PORTFOLIO HUB — Cards after zoom
+   ═══════════════════════════════════════════════ */
+.section--hub {
+    background: var(--charcoal-deep);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xl) var(--space-md);
+    position: relative;
+}
+
+.hub-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.hub-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--ivory);
+    margin-bottom: var(--space-sm);
+}
+
+.hub-header p {
+    font-size: 1.05rem;
+    color: var(--rodeo-dust-l);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    max-width: 1000px;
+    width: 100%;
+}
+
+.hub-card {
+    position: relative;
+    background: var(--bg-card);
+    border: var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+    overflow: hidden;
+    transition: all 0.5s var(--ease-out-expo);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.hub-card:hover {
+    border-color: var(--french-beige);
+    transform: translateY(-8px) !important;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(166, 123, 91, 0.08);
+}
+
+.hub-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--french-beige), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.hub-card:hover::before {
+    opacity: 1;
+}
+
+.hub-card-icon {
+    width: 56px;
+    height: 56px;
+    color: var(--french-beige-l);
+    margin-bottom: var(--space-xs);
+}
+
+.hub-card-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hub-card-number {
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--french-beige);
+    opacity: 0.7;
+}
+
+.hub-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ivory);
+}
+
+.hub-card-desc {
+    font-size: 0.85rem;
+    color: var(--rodeo-dust-l);
+    line-height: 1.6;
+}
+
+.hub-card-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--french-beige);
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    transition: gap 0.3s;
+}
+
+.hub-card:hover .hub-card-arrow {
+    gap: 12px;
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE — LANDING
+   ═══════════════════════════════════ */
+@media (max-width: 1024px) {
+    .hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .laptop {
+        width: clamp(340px, 90vw, 550px);
+    }
+
+    .hub-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .laptop {
+        width: 95vw;
+    }
+
+    .screen-welcome-title {
+        font-size: clamp(1rem, 5vw, 1.6rem);
+    }
+}

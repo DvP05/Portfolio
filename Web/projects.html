@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Creations — Projects</title>
+    <meta name="description" content="Data science projects — analytics dashboards, ML pipelines, predictive models." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+</head>
+
+<body>
+    <div id="cursor-glow"></div>
+    <div id="scroll-progress"></div>
+
+    <nav id="navbar">
+        <div class="nav-brand"><span class="brand-bracket">&lt;</span><span class="brand-name">Portfolio</span><span
+                class="brand-bracket">/&gt;</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">Origin</a>
+            <a href="skills.html" class="nav-link">Skills</a>
+            <a href="experience.html" class="nav-link">Journey</a>
+            <a href="projects.html" class="nav-link active">Projects</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <section id="projects" class="section section--projects">
+        <div class="section-container">
+            <div class="chapter-label reveal-text">Chapter V</div>
+            <h2 class="section-title section-title--center split-text">The Creations</h2>
+            <p class="section-subtitle">Each project a story of discovery — from hypothesis to insight.</p>
+
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="analytics">Analytics</button>
+                <button class="filter-btn" data-filter="ml">Machine Learning</button>
+                <button class="filter-btn" data-filter="prediction">Prediction</button>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-category="analytics">
+                    <div class="card-visual">
+                        <div class="card-chart card-chart--bar">
+                            <div class="bar" style="--h:60%;--d:0.1s"></div>
+                            <div class="bar" style="--h:80%;--d:0.2s"></div>
+                            <div class="bar" style="--h:45%;--d:0.3s"></div>
+                            <div class="bar" style="--h:90%;--d:0.4s"></div>
+                            <div class="bar" style="--h:70%;--d:0.5s"></div>
+                        </div>
+                    </div>
+                    <div class="card-content"><span class="card-category">Data Analytics</span>
+                        <h3 class="card-title">Sales Performance Dashboard</h3>
+                        <p class="card-desc">Interactive dashboard analyzing 100K+ transactions to uncover seasonal
+                            trends and revenue drivers.</p>
+                        <div class="card-tags"><span>Python</span><span>Pandas</span><span>Power BI</span></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="project-card" data-category="ml">
+                    <div class="card-visual">
+                        <div class="card-chart card-chart--scatter">
+                            <div class="dot" style="--x:20%;--y:70%"></div>
+                            <div class="dot" style="--x:35%;--y:45%"></div>
+                            <div class="dot" style="--x:50%;--y:55%"></div>
+                            <div class="dot" style="--x:65%;--y:30%"></div>
+                            <div class="dot" style="--x:80%;--y:20%"></div>
+                            <div class="dot dot--accent" style="--x:45%;--y:60%"></div>
+                            <div class="dot dot--accent" style="--x:70%;--y:40%"></div>
+                        </div>
+                    </div>
+                    <div class="card-content"><span class="card-category">Machine Learning</span>
+                        <h3 class="card-title">Customer Churn Prediction</h3>
+                        <p class="card-desc">ML pipeline achieving 94% accuracy in predicting customer attrition using
+                            ensemble methods.</p>
+                        <div class="card-tags"><span>Scikit-Learn</span><span>XGBoost</span><span>Feature Eng.</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="project-card" data-category="prediction">
+                    <div class="card-visual">
+                        <div class="card-chart card-chart--line"><svg viewBox="0 0 200 100" preserveAspectRatio="none">
+                                <polyline points="0,80 30,65 60,70 90,45 120,50 150,30 180,20 200,25" fill="none"
+                                    stroke="var(--rodeo-dust)" stroke-width="2.5" class="line-draw" />
+                                <polyline points="150,30 170,18 200,12" fill="none" stroke="var(--french-beige)"
+                                    stroke-width="2" stroke-dasharray="5 4" />
+                            </svg></div>
+                    </div>
+                    <div class="card-content"><span class="card-category">Predictive Learning</span>
+                        <h3 class="card-title">Stock Price Forecasting</h3>
+                        <p class="card-desc">LSTM neural network forecasting stock movements with time-series
+                            decomposition and sentiment analysis.</p>
+                        <div class="card-tags"><span>TensorFlow</span><span>LSTM</span><span>Time Series</span></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="project-card" data-category="analytics">
+                    <div class="card-visual">
+                        <div class="card-chart card-chart--pie"><svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--charcoal-light)"
+                                    stroke-width="16" />
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--rodeo-dust)" stroke-width="16"
+                                    stroke-dasharray="100 152" stroke-dashoffset="0" transform="rotate(-90 50 50)"
+                                    class="pie-fill" />
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--french-beige)"
+                                    stroke-width="16" stroke-dasharray="75 177" stroke-dashoffset="-100"
+                                    transform="rotate(-90 50 50)" class="pie-fill" />
+                            </svg></div>
+                    </div>
+                    <div class="card-content"><span class="card-category">Data Analytics</span>
+                        <h3 class="card-title">Healthcare Data Analysis</h3>
+                        <p class="card-desc">Exploratory analysis of patient records revealing key factors in treatment
+                            outcomes and readmission rates.</p>
+                        <div class="card-tags"><span>Python</span><span>Matplotlib</span><span>SQL</span></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="project-card" data-category="ml">
+                    <div class="card-visual">
+                        <div class="card-chart card-chart--neural">
+                            <div class="neuron-layer">
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                            </div>
+                            <div class="neuron-layer">
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                            </div>
+                            <div class="neuron-layer">
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content"><span class="card-category">Machine Learning</span>
+                        <h3 class="card-title">Sentiment Analysis Engine</h3>
+                        <p class="card-desc">NLP-powered system analyzing 50K+ reviews with BERT embeddings and
+                            fine-tuned classification.</p>
+                        <div class="card-tags"><span>BERT</span><span>PyTorch</span><span>NLP</span></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="project-card" data-category="prediction">
+                    <div class="card-visual">
+                        <div class="card-chart card-chart--heatmap">
+                            <div class="heat-row">
+                                <div class="heat-cell" style="--o:0.3"></div>
+                                <div class="heat-cell" style="--o:0.6"></div>
+                                <div class="heat-cell" style="--o:0.9"></div>
+                                <div class="heat-cell" style="--o:0.5"></div>
+                            </div>
+                            <div class="heat-row">
+                                <div class="heat-cell" style="--o:0.7"></div>
+                                <div class="heat-cell" style="--o:0.4"></div>
+                                <div class="heat-cell" style="--o:0.8"></div>
+                                <div class="heat-cell" style="--o:0.2"></div>
+                            </div>
+                            <div class="heat-row">
+                                <div class="heat-cell" style="--o:0.5"></div>
+                                <div class="heat-cell" style="--o:0.9"></div>
+                                <div class="heat-cell" style="--o:0.3"></div>
+                                <div class="heat-cell" style="--o:0.7"></div>
+                            </div>
+                            <div class="heat-row">
+                                <div class="heat-cell" style="--o:0.8"></div>
+                                <div class="heat-cell" style="--o:0.2"></div>
+                                <div class="heat-cell" style="--o:0.6"></div>
+                                <div class="heat-cell" style="--o:1.0"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content"><span class="card-category">Predictive Learning</span>
+                        <h3 class="card-title">Energy Consumption Forecasting</h3>
+                        <p class="card-desc">Predicting building energy usage patterns using gradient boosting and
+                            weather correlation analysis.</p>
+                        <div class="card-tags"><span>XGBoost</span><span>Prophet</span><span>API Integration</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Crafted with <span class="text-accent">♥</span> and a passion for data</p>
+            <p class="footer-copy">&copy; 2026 Data Science Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/projects.js"></script>
+</body>
+
+</html>
