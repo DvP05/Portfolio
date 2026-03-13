@@ -164,15 +164,43 @@
     const laptopScreen = document.getElementById('laptop-screen');
 
     if (laptopContainer && laptopScreen) {
-        // We calculate how much scale is needed so the SCREEN fills the full viewport
-        function getTargetScale() {
+        // Calculate zoom params: scale to fill viewport, and translation
+        // to center the screen in the viewport during zoom.
+        function getZoomParams() {
             const screenRect = laptopScreen.getBoundingClientRect();
+            const containerRect = laptopContainer.getBoundingClientRect();
+
+            // Scale needed so the screen covers the full viewport
             const scaleX = window.innerWidth / screenRect.width;
             const scaleY = window.innerHeight / screenRect.height;
-            return Math.max(scaleX, scaleY) * 1.05;
+            const scale = Math.max(scaleX, scaleY) * 1.15;
+
+            // Screen center in viewport coords
+            const screenCenterX = screenRect.left + screenRect.width / 2;
+            const screenCenterY = screenRect.top + screenRect.height / 2;
+
+            // Viewport center
+            const vpCenterX = window.innerWidth / 2;
+            const vpCenterY = window.innerHeight / 2;
+
+            // How much to translate the container so the screen center
+            // aligns with the viewport center (after scaling)
+            const translateX = (vpCenterX - screenCenterX);
+            const translateY = (vpCenterY - screenCenterY);
+
+            // Transform origin should be at the screen's center relative to container
+            const originX = screenRect.left - containerRect.left + screenRect.width / 2;
+            const originY = screenRect.top - containerRect.top + screenRect.height / 2;
+
+            return { scale, translateX, translateY, originX, originY };
         }
 
-        let targetScale = getTargetScale();
+        let params = getZoomParams();
+
+        // Set initial transform origin to center of the screen element
+        gsap.set(laptopContainer, {
+            transformOrigin: `${params.originX}px ${params.originY}px`,
+        });
 
         const zoomTl = gsap.timeline({
             scrollTrigger: {
@@ -194,24 +222,26 @@
                 ease: 'power2.in',
             })
             .to('#scroll-indicator', { opacity: 0, duration: 0.2 }, '<')
-            // 2. Zoom the entire laptop container so the screen fills viewport
+            // 2. Zoom + translate the laptop container so the screen fills viewport
             .to(laptopContainer, {
-                scale: targetScale,
+                scale: params.scale,
+                x: params.translateX,
+                y: params.translateY,
                 duration: 1,
                 ease: 'power2.inOut',
             }, 0.15)
-            // 3. Fade out laptop base and shadow
-            .to('.laptop-base', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.35)
-            .to('.laptop-shadow', { opacity: 0, duration: 0.25 }, 0.35)
+            // 3. Fade out laptop base and shadow early
+            .to('.laptop-base', { opacity: 0, duration: 0.3, ease: 'power2.in' }, 0.15)
+            .to('.laptop-shadow', { opacity: 0, duration: 0.2 }, 0.15)
             // 4. Fade out the bezel (screen border) so it's edge-to-edge
             .to('.laptop-screen', {
                 borderColor: 'transparent',
                 borderRadius: '0px',
                 duration: 0.4,
                 ease: 'power2.in',
-            }, 0.5)
+            }, 0.4)
             // 5. Fade code lines
-            .to('.screen-code-lines', { opacity: 0, duration: 0.3 }, 0.5)
+            .to('.screen-code-lines', { opacity: 0, duration: 0.3 }, 0.4)
             // 6. Fade screen content to dark at the very end for smooth transition
             .to('.laptop-screen-content', {
                 opacity: 0,
@@ -221,7 +251,10 @@
 
         // Recalculate on resize
         window.addEventListener('resize', () => {
-            targetScale = getTargetScale();
+            params = getZoomParams();
+            gsap.set(laptopContainer, {
+                transformOrigin: `${params.originX}px ${params.originY}px`,
+            });
             ScrollTrigger.refresh();
         });
     }
